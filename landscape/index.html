@@ -1,3 +1,4 @@
+
 ---
 layout: default
 ---
@@ -25,8 +26,31 @@ layout: default
 
         <header class="page-title">
             <h1>Landscape</h1>
-            <p>landscape und scenery</p>
+            <p>Landscape and scenery</p>
         </header>
+
+        <section class="thumbnails">
+
+            {% assign photos = site.static_files | sort: 'path' %}
+
+            {% for image in photos %}
+                {% if image.path contains '/images/fulls/landscape/' %}
+
+                    {% assign filename = image.path | split: '/' | last %}
+
+                    <article class="thumb">
+                        <a href="{{ site.baseurl }}{{ image.path }}">
+                            <img
+                                src="{{ site.baseurl }}/images/thumbs/landscape/{{ filename }}"
+                                alt="{{ filename | split: '.' | first }}"
+                            >
+                        </a>
+                    </article>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
 
     </div>
 
