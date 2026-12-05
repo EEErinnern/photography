@@ -30,16 +30,26 @@ layout: default
 
         <section class="thumbnails">
 
-    <article class="thumb">
-        <a href="{{ site.baseurl }}/images/fulls/humanity/Humanity_1.JPG">
-            <img
-                src="{{ site.baseurl }}/images/thumbs/humanity/Humanity_1.JPG"
-                alt="Humanity 1"
-            >
-        </a>
-    </article>
+            {% assign photos = site.static_files | sort: 'path' %}
 
-</section>
+            {% for image in photos %}
+                {% if image.path contains '/images/fulls/humanity/' %}
+
+                    {% assign filename = image.path | split: '/' | last %}
+
+                    <article class="thumb">
+                        <a href="{{ site.baseurl }}{{ image.path }}">
+                            <img
+                                src="{{ site.baseurl }}/images/thumbs/humanity/{{ filename }}"
+                                alt="{{ filename | split: '.' | first }}"
+                            >
+                        </a>
+                    </article>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
 
     </div>
 
