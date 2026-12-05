@@ -1,3 +1,4 @@
+
 ---
 layout: default
 ---
@@ -25,19 +26,34 @@ layout: default
 
         <header class="page-title">
             <h1>Sports</h1>
-            <p>Tennis and sports photography</p>
+            <p>Tennis, movement and sporting moments</p>
         </header>
 
-        <div class="projects">
+        <section class="thumbnails">
 
-            <article class="project">
-                <a href="{{ site.baseurl }}/sports/tennis/">
-                    <h2>Tennis</h2>
-                    <p>Match action, players and moments on court.</p>
-                </a>
-            </article>
+            {% assign photos = site.static_files | sort: 'path' %}
 
-        </div>
+            {% for image in photos %}
+                {% if image.path contains '/images/fulls/sports/' %}
+
+                    {% assign filename = image.path | split: '/' | last %}
+                    {% assign relative_path = image.path | remove_first: '/images/fulls/' %}
+
+                    {% assign thumbnail_path = relative_path | prepend: '/images/thumbs/' %}
+
+                    <article class="thumb">
+                        <a href="{{ site.baseurl }}{{ image.path }}">
+                            <img
+                                src="{{ site.baseurl }}{{ thumbnail_path }}"
+                                alt="{{ filename | split: '.' | first }}"
+                            >
+                        </a>
+                    </article>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
 
     </div>
 
