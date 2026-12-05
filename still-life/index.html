@@ -24,9 +24,32 @@ layout: default
     <div id="main">
 
         <header class="page-title">
-            <h1>Still-life</h1>
-            <p>life still</p>
+            <h1>Still Life</h1>
+            <p>Objects, details and everyday moments</p>
         </header>
+
+        <section class="thumbnails">
+
+            {% assign photos = site.static_files | sort: 'path' %}
+
+            {% for image in photos %}
+                {% if image.path contains '/images/fulls/still-life/' %}
+
+                    {% assign filename = image.path | split: '/' | last %}
+
+                    <article class="thumb">
+                        <a href="{{ site.baseurl }}{{ image.path }}">
+                            <img
+                                src="{{ site.baseurl }}/images/thumbs/still-life/{{ filename }}"
+                                alt="{{ filename | split: '.' | first }}"
+                            >
+                        </a>
+                    </article>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
 
     </div>
 
