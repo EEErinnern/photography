@@ -1,3 +1,4 @@
+
 ---
 layout: default
 ---
@@ -27,6 +28,29 @@ layout: default
             <h1>Humanity</h1>
             <p>People, portraits and everyday life</p>
         </header>
+
+        <section class="thumbnails">
+
+            {% assign photos = site.static_files | sort: 'path' %}
+
+            {% for image in photos %}
+                {% if image.path contains '/images/fulls/humanity/' %}
+
+                    {% assign filename = image.path | split: '/' | last %}
+
+                    <article class="thumb">
+                        <a href="{{ site.baseurl }}{{ image.path }}">
+                            <img
+                                src="{{ site.baseurl }}/images/thumbs/humanity/{{ filename }}"
+                                alt="{{ filename | split: '.' | first }}"
+                            >
+                        </a>
+                    </article>
+
+                {% endif %}
+            {% endfor %}
+
+        </section>
 
     </div>
 
